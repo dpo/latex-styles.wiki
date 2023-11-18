@@ -1,0 +1,1 @@
+This page explains how to install the tools above, and configure several popular editors for an awesome LaTeX experience that will also help you write and format coauthor-friendly LateX code.
