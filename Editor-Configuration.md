@@ -44,3 +44,5 @@ In VSCode, the `chktex`, `ltex` and `textidote` diagnostics are in the “Proble
 Toggle the bottom panel by clicking on the button that looks like “ⓧ 2 ⚠ 3” in the bottom bar.
 
 # Lunarvim
+
+Install Lunarvim as instructed at https://www.lunarvim.org.
