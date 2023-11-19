@@ -46,3 +46,123 @@ Toggle the bottom panel by clicking on the button that looks like “ⓧ 2 ⚠ 3
 # Lunarvim
 
 Install Lunarvim as instructed at https://www.lunarvim.org.
+
+Edit your Lunarvim configuration, usually stored in `~/.config/lvim/config.lua`.
+
+* Install the `nvim-texlabconfig` package:
+    ```lua
+    lvim.plugins = {
+      {
+        "f3fora/nvim-texlabconfig",
+        build = "go build", -- may have to do this manually
+      },
+      -- your other plugins
+    }
+    ```
+  and reload your configuration to make sure `nvim-texlabconfig` is installed.
+  If the build action `go build` does not take place, you may have to go run that command in the folder where `nvim-texlabconfig` was installed.
+* Configure `nvim-texlabconfig`:
+    ```lua
+    require("texlabconfig").setup({
+      cache_activate = true,
+      cache_filetypes = { "tex", "bib" },
+      cache_root = vim.fn.stdpath("cache"),
+      reverse_search_edit_cmd = vim.cmd.edit,
+      file_permission_mode = 438,
+    })
+    ```
+* Make sure `lvim.builtin.treesitter.ensure_installed` contains `”latex”`:
+    ```lua
+    lvim.builtin.treesitter.ensure_installed = {
+      "latex",
+      -- etc.
+    }
+    ```
+* Make sure `lvim.lsp.installer.setup.ensure_installed` contains `”ltex”` and `”texlab”`:
+    ```lua
+    lvim.lsp.installer.setup.ensure_installed = {                                                                                                                                                
+      "ltex",
+      "texlab",
+      -- etc.
+    }
+    ```
+* Configure the ltex and texlab language servers manually:
+    ```lua
+    vim.list_extend(lvim.lsp.automatic_configuration.skipped_servers, { "texlab", "ltex" })                                                                                                      
+    require("lvim.lsp.manager").setup("texlab", {
+      cmd = { "texlab" },
+      settings = {
+        texlab = {
+          rootDirectory = nil,
+          build = {
+            executable = "latexmk",
+            args = { "-shell-escape", "-pdf", "-interaction=nonstopmode", "-synctex=1", "%f" },
+            onSave = true,
+            forwardSearchAfter = true,
+          },
+          auxDirectory = ".",
+          forwardSearch = {
+            executable = "/Applications/Skim.app/Contents/SharedSupport/displayline", -- specific to Skim PDF viewer on macOS
+            args = { "-g", "-b", "%l", "%p", "%f" },
+          },
+          chktex = {
+            onOpenAndSave = true,
+            onEdit = false,
+          },
+          diagnosticsDelay = 300,
+          latexFormatter = "texlab", -- "texlab" is not implemented yet
+          bibtexFormatter = "texlab",
+          formatterLineLength = 0,
+        },
+      },
+    })  
+    ```
+  Above, we are explicitly preventing texlab from using latexindent to format source.
+  That is because we want to pass specific options to latexindent and that does not seem possible via the texlab configuration.
+  We will configure and run latexindent ourselves below.
+  Refer to the texlab documentation to set up a PDF viewer that supports forward and reverse sync.
+  In the configuration above, I used Skim on macOS.
+  Skim is probably the PDF pdf viewer on macOS, but a number of options exist on Linux and Windows.
+* Set up ltex:
+    ```lua
+    require("lvim.lsp.manager").setup("ltex", {
+      settings = {
+        ltex = {
+          dictionary = {
+            ["en-US"] = {
+              -- add words to the dictionary here between double quotes, e.g., “convexity”
+          }
+        }
+      }
+    })
+    ```
+* Configure latexindent:
+    ```lua
+    local null_ls = require("null-ls")                                                                                                                                                           
+    null_ls.setup({
+      sources = {
+        null_ls.builtins.formatting.latexindent,
+      },
+    })
+    null_ls.builtins.formatting.latexindent.with({
+      debug = true,
+      command = {
+        "/opt/homebrew/bin/latexindent", -- specific to macOS; adjust for your system
+      },
+      args = {
+        "-l", vim.fn.expand("%:p:h") .. "/localSettings.yaml", "-c", "/tmp", "-m", "-r",
+      },
+    })
+    ```
+* Format using the shortcut Space-l-f, or enable formatting on save:
+    ```lua
+    lvim.format_on_save = {
+      enabled = true,
+      timeout = 1000,
+    }
+    ```
+
+## Where are the Diagnostics?
+
+Save your LaTeX file to compile, open the PDF viewer and forward sync to the part that you were editing.
+Chktex and ltex diagnostics can be found by typing Space-l-d or Space-l-w.
