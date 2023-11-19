@@ -49,17 +49,20 @@ Install Lunarvim as instructed at https://www.lunarvim.org.
 
 Edit your Lunarvim configuration, usually stored in `~/.config/lvim/config.lua`.
 
-* Install the `nvim-texlabconfig` package:
+* Install the `nvim-texlabconfig` and `vim-textidote` packages:
     ```lua
     lvim.plugins = {
       {
         "f3fora/nvim-texlabconfig",
         build = "go build", -- may have to do this manually
       },
+      {
+        “PatrBal/vim-textidote”,
+      },
       -- your other plugins
     }
     ```
-  and reload your configuration to make sure `nvim-texlabconfig` is installed.
+  and reload your configuration to make sure the new packages are installed.
   If the build action `go build` does not take place, you may have to go run that command in the folder where `nvim-texlabconfig` was installed.
 * Configure `nvim-texlabconfig`:
     ```lua
@@ -70,6 +73,12 @@ Edit your Lunarvim configuration, usually stored in `~/.config/lvim/config.lua`.
       reverse_search_edit_cmd = vim.cmd.edit,
       file_permission_mode = 438,
     })
+    ```
+* Configure `vim-textidote`:
+    ```lua
+    vim.g.textidote_jar = '/opt/homebrew/opt/textidote/libexec/textidote.jar'
+    vim.g.textidote_cmd = '/opt/homebrew/bin/textidote'
+    vim.g.textidote_html_report = 0
     ```
 * Make sure `lvim.builtin.treesitter.ensure_installed` contains `”latex”`:
     ```lua
