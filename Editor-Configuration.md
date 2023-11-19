@@ -38,6 +38,12 @@ However, make sure to adjust the following options:
 * Set “Ltex: Check Frequency” to “save”.
 * Check “Ltex: Completion Enabled”.
 
+## Configuring TeXtidote
+
+TeXtidote is currently not integrated with VSCode.
+A [discussion](https://github.com/sylvainhalle/textidote/issues/125) describes how to define a build task to run TeXtidote and import its report into VSCode.
+A simple alternative is to just run TeXtidote from the command line on your LaTeX source files.
+
 ## Where are the Diagnostics?
 
 In VSCode, the `chktex`, `ltex` and `textidote` diagnostics are in the “Problems” tab of the bottom panel.
