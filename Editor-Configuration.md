@@ -175,3 +175,4 @@ Edit your Lunarvim configuration, usually stored in `~/.config/lvim/config.lua`.
 
 Save your LaTeX file to compile, open the PDF viewer and forward sync to the part that you were editing.
 Chktex and ltex diagnostics can be found by typing Space-l-d or Space-l-w.
+The TeXtidote diagnostics can be obtained by running the command `:TeXtidoteToggle`.
