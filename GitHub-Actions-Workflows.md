@@ -8,8 +8,9 @@ This repository is set up in such a way that
     4. Report the potential grammar and spelling errors identified by `ltex` and `textidote`.
 3. Pull requests will be commented on and reviewed as they would be in any other GitHub project.
 4. Merging a pull requests triggers other GitHub Actions workflows:
-    1. The `latexindent` workflow, which will open a new pull requests if it identifies any code that does not adhere to the formatting specification in the configuration file.
-    2. Other workflows to come.
+    1. The `latexindent` workflow, which will open a new pull request if it identifies any LaTeX code that does not adhere to the formatting specification in the configuration file (`localSettings.yaml`).
+    2. The `bibtools` workflow, which will open a new pull request if it identifies any code in the BibTeX files that does not adhere to the formatting specification in the configuration file (`local.rsc`).
+    3. Other workflows to come.
 
 Before submitting a pull request, an author is expected to have reviewed the `chktex`, `ltex` and `textidote` comments locally, and to have addressed them.
 He/She is also expected to have run `latexindent` locally and formatted the documents according to the `latexindent` configuration file.
