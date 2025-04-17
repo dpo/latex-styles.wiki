@@ -1,5 +1,3 @@
-# Writing LaTeX
-
 ## General guidelines
 
 Your LaTeX source will be managed by Git.
