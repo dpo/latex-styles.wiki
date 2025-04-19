@@ -20,6 +20,15 @@ The `\citep{}` command will produce a reference of the form `[1]` whereas `\cite
 The advantage of `\citet{}` is that it displays author names so that they can be worked into a sentence.
 For example, `Wright and Orban [1] study an interior-point method ...`.
 
+Some of the main Natbib commands are
+```
+% \citet{jon90}                   -->     Jones et al. (1990)
+% \citet[chap. 2]{jon90}          -->     Jones et al. (1990, chap. 2)
+% \citep{jon90}                   -->     [1]
+% \citep[chap. 2]{jon90}          -->     [1, chap. 2]
+% \citet*{jon90}                  -->     Jones, Baker, and Williams (1990)
+```
+
 Please refer to the Natbib cheat sheet at https://gking.harvard.edu/files/natnotes2.pdf.
 A guide is available at https://bibtex.eu/natbib.
 
